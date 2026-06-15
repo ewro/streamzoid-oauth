@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StreamZoid — Signing in…</title>
+  <style>
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         text-align:center;padding:48px 24px;color:#222}
+    a.btn{display:inline-block;margin-top:24px;padding:12px 28px;background:#9146FF;
+          color:#fff;text-decoration:none;border-radius:8px;font-weight:600}
+  </style>
+</head>
+<body>
+  <h2>Returning to StreamZoid…</h2>
+  <p>If nothing happens, tap the button below.</p>
+  <a class="btn" id="open" href="#">Open StreamZoid</a>
+  <script>
+    // Twitch requires an HTTPS OAuth redirect URI, so this static page is the registered
+    // redirect. It forwards the Twitch response (code/state, or error) to the Android app
+    // via its private-use URI scheme, where an intent-filter catches it.
+    var target = "streamzoid://oauth" + window.location.search;
+    document.getElementById("open").href = target;
+    window.location.replace(target);
+  </script>
+</body>
+</html>
